@@ -134,3 +134,18 @@ H2 console:
 ```text
 http://localhost:8080/h2-console
 ```
+
+## Gemini AI Agent
+
+Set the API key through an environment variable before starting the backend:
+
+```powershell
+$env:GEMINI_API_KEY="your-gemini-api-key"
+$env:GEMINI_MODEL="gemini-2.5-flash"
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+The Astra chatbot uses Gemini function calling for student portal tools, including courses, schedule, assignments, GPA, registration, and knowledge search. A local RAG fallback remains available when Gemini is unavailable or not configured.
+
+Never commit API keys to Git. Rotate any key that has been shared publicly or in chat.
